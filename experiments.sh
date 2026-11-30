@@ -7,6 +7,11 @@ echo "=== Partie 1 : Benchmarks ==="
 bash src/part1/benchmark_part1.sh
 
 echo ""
+echo "=== Partie 2 : Benchmark TAS ==="
+
+bash src/part2/benchmark_compare_lock.sh
+
+echo ""
 echo "======================================"
 echo "       RESULTATS DES BENCHMARKS"
 echo "======================================"
