@@ -1,22 +1,38 @@
 #include <pthread.h>
 #include <stdlib.h>
+#ifdef USE_TATAS
+#include "tatas/tatas.h"
+typedef tatas lock_type;
+
+#define lock_init(lock) tatas_lock_init(lock)
+#define lock_lock(lock) tatas_lock(lock)
+#define lock_unlock(lock) tatas_unlock(lock)
+
+#else
 #include "tas/tas.h"
+typedef tas lock_type;
+
+#define lock_init(lock) tas_lock_init(lock)
+#define lock_lock(lock) tas_lock(lock)
+#define lock_unlock(lock) tas_unlock(lock)
+#endif
+
 #define TOTAL_SECTIONS 32768
 
 typedef struct {
     int operations;
 } thread_args;
 
-static tas lock;
+static lock_type lock;
 
 void *worker(void *arg){
     thread_args *args = (thread_args*) arg;
     for (int i = 0; i < args->operations; i++) {
-        tas_lock(&lock);
+        lock_lock(&lock);
         // Section critique
         for (int j = 0; j < 10000; j++);
 
-        tas_unlock(&lock);
+        lock_unlock(&lock);
         
 
     }
@@ -39,7 +55,7 @@ int main(int argc, char *argv[]){
         return EXIT_FAILURE;
     }
 
-    tas_lock_init(&lock);
+    lock_init(&lock);
     int base = TOTAL_SECTIONS / n;
     int remainder = TOTAL_SECTIONS % n;
 

@@ -12,6 +12,10 @@ echo "=== Partie 2 : Benchmark TAS ==="
 bash src/part2/benchmark_compare_lock.sh
 
 echo ""
+echo "=== Partie 2.3 : Benchmark TATAS ==="
+bash src/part2/tatas/benchmark_tatas.sh
+
+echo ""
 echo "======================================"
 echo "       RESULTATS DES BENCHMARKS"
 echo "======================================"

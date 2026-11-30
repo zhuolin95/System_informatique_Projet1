@@ -5,23 +5,23 @@ PART1_SRCS = src/part1/philosophes.c \
              src/part1/producer_consumer.c \
              src/part1/reader_writer.c
 
-PART2_SRCS = src/part2/compare_lock.c
+PART2_TARGETS = compare_lock_tas compare_lock_tatas
 
-SRCS = $(PART1_SRCS)
-TARGETS = $(SRCS:.c=) compare_lock
+TARGETS = $(PART1_SRCS:.c=) $(PART2_TARGETS)
 
 all: $(TARGETS)
 
 %: %.c
 	$(CC) $(CFLAGS) $< -o $@
 
-# Compilation du programme de test TAS.
-compare_lock: src/part2/compare_lock.c src/part2/tas/tas.h
-	$(CC) $(CFLAGS) src/part2/compare_lock.c -o compare_lock
+compare_lock_tas: src/part2/compare_lock.c src/part2/tas/tas.h
+	$(CC) $(CFLAGS) src/part2/compare_lock.c -o $@
+
+compare_lock_tatas: src/part2/compare_lock.c src/part2/tatas/tatas.h
+	$(CC) $(CFLAGS) -DUSE_TATAS src/part2/compare_lock.c -o $@
 
 test: all
-	chmod +x experiments.sh src/part1/benchmark_part1.sh
-	chmod +x src/part2/benchmark_compare_lock.sh
+	chmod +x experiments.sh src/part1/benchmark_part1.sh src/part2/benchmark_compare_lock.sh
 	./experiments.sh
 
 clean:
@@ -29,3 +29,13 @@ clean:
 	rm -rf results/
 
 .PHONY: all test clean
+
+
+plots:
+	python3 graphes/generate_plot.py
+
+.PHONY: all test clean 
+
+all-experiments: test plots
+
+.PHONY: all-experiments

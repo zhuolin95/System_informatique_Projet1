@@ -16,7 +16,7 @@ measure_time() {
 
     start=$(date +%s%N)
 
-    ./compare_lock "$n" > /dev/null 2>&1 || return 1
+    ./compare_lock_tas "$n" > /dev/null 2>&1 || return 1
 
     end=$(date +%s%N)
 
