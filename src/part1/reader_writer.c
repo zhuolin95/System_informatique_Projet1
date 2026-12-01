@@ -117,9 +117,6 @@ int main(int argc, char* argv[]){
         pthread_join(readers[i], NULL);
     }
 
-    printf("%d\n", reads_count);
-    printf("%d\n", writes_count);
-
     pthread_mutex_destroy(&mutex);
     pthread_mutex_destroy(&write_mutex);
     pthread_mutex_destroy(&read_mutex);

@@ -116,17 +116,6 @@ int main(int argc, char* argv[]){
         pthread_join(consumers[i], NULL);
     }
 
-    printf("%d\n", produced_count);
-    printf("%d\n", consumed_count);
-
-    for (int i = 0; i < producers_num; i++) {
-        int expected = get_operation(TOTAL_ITEMS, producers_num, i);
-
-        printf("%d\n", i);
-        printf("%d\n", expected);
-        printf("%d\n", consumed_items[i]);
-        
-    }
 
     pthread_mutex_destroy(&mutex);
     sem_destroy(&empty_slots);
@@ -135,6 +124,7 @@ int main(int argc, char* argv[]){
     free(consumers);
     free(producer_thread_args);
     free(consumer_thread_args);
+    free(consumed_items);
 
     return EXIT_SUCCESS;
 }
