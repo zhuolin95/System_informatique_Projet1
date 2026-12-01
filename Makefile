@@ -5,9 +5,18 @@ PART1_SRCS = src/part1/philosophes.c \
              src/part1/producer_consumer.c \
              src/part1/reader_writer.c
 
-PART2_TARGETS = compare_lock_tas compare_lock_tatas
+PART2_TAS_SRCS = src/part2/tas/philosophes_tas.c \
+                 src/part2/tas/producer_consumer_tas.c \
+                 src/part2/tas/reader_writer_tas.c
 
-TARGETS = $(PART1_SRCS:.c=) $(PART2_TARGETS)
+PART2_TATAS_SRCS = src/part2/tatas/philosophes_tatas.c \
+                   src/part2/tatas/producer_consumer_tatas.c \
+                   src/part2/tatas/reader_writer_tatas.c
+
+PART2_COMPARE_TARGETS = compare_lock_tas compare_lock_tatas
+
+TARGETS = $(PART1_SRCS:.c=) $(PART2_TAS_SRCS:.c=) $(PART2_TATAS_SRCS:.c=) $(PART2_COMPARE_TARGETS)
+
 
 all: $(TARGETS)
 
